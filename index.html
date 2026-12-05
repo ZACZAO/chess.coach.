@@ -108,7 +108,7 @@ function getWorker(){if(worker)return Promise.resolve(worker);return new Promise
   worker.postMessage('uci');
  }catch(e){reject(e)}
 })}
-function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{let s=String(e.data);let m=s.match(/info depth (\\d+).*?score (cp|mate) (-?\\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
+function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{let s=String(e.data);let m=s.match(/info depth (\d+).*?score (cp|mate) (-?\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
 function scoreWhite(info){if(!info)return 0;if(info.type==='mate')return info.score>0?10000:-10000;return info.score}
 function sanFor(fen,uci){try{let g=new Chess(fen);return g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'})?.san||uci}catch{return uci}}
 function classify(loss,best,played){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Excelente';if(loss<=60)return 'Bom';if(loss<=120)return 'Imprecisão';if(loss<=250)return 'Erro';return 'Gafe'}
