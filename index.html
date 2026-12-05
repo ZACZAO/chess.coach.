@@ -1,76 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chess Coach</title>
 <style>
 :root{--bg:#0b1220;--panel:#131f32;--panel2:#1b2a40;--text:#edf3fb;--muted:#9fb0c5;--accent:#67d5b5;--gold:#f3c969;--red:#f08080}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b3049 0,#0b1220 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:24px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid #26374d;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:24px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--accent);border:1px solid #326b65;padding:5px 9px;border-radius:30px}
-main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.intro{margin-bottom:20px}.intro h1{font-size:clamp(25px,4vw,38px);margin:0 0 7px}.intro p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:minmax(290px,440px) minmax(300px,1fr);gap:18px;align-items:start}
-.panel{background:linear-gradient(160deg,#17263a,#111c2d);border:1px solid #2a3b52;border-radius:17px;padding:17px;box-shadow:0 14px 35px #0003}
-h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}textarea{width:100%;min-height:145px;background:#0a1422;color:var(--text);border:1px solid #344861;border-radius:10px;padding:12px;resize:vertical;font:13px ui-monospace,monospace}
-button,.filelabel{border:0;border-radius:10px;background:var(--accent);color:#06251f;padding:10px 14px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b3049 0,#0b1220 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:18px max(14px,calc((100vw - 1180px)/2));border-bottom:1px solid #26374d;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--accent);border:1px solid #326b65;padding:4px 8px;border-radius:30px;white-space:nowrap}
+main{max-width:1180px;margin:18px auto;padding:0 14px 40px}.intro{margin-bottom:16px}.intro h1{font-size:clamp(22px,5vw,34px);margin:0 0 6px;line-height:1.15}.intro p{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(280px,420px) minmax(280px,1fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(160deg,#17263a,#111c2d);border:1px solid #2a3b52;border-radius:16px;padding:14px;box-shadow:0 12px 30px #0003}
+h2{font-size:16px;margin:0 0 10px}.muted{color:var(--muted)}textarea{width:100%;min-height:120px;background:#0a1422;color:var(--text);border:1px solid #344861;border-radius:10px;padding:11px;resize:vertical;font:12.5px ui-monospace,monospace}
+button,.filelabel{border:0;border-radius:10px;background:var(--accent);color:#06251f;padding:10px 13px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 button.secondary,.filelabel.secondary{background:#263950;color:var(--text);border:1px solid #3a506a}button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filelabel input{display:none}.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
-.boardwrap{max-width:100%;margin:auto}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:5px solid #26384d;border-radius:7px;overflow:hidden}
-.square{display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(24px,5.3vw,48px);line-height:1;user-select:none}.light{background:#e8dfc9}.dark{background:#78947f}.whitepiece{color:#fff;text-shadow:0 1px 2px #17202a,1px 1px 1px #17202a,-1px -1px 1px #17202a}.blackpiece{color:#18202b;text-shadow:0 1px 1px #fff8}.coord{position:absolute;font-size:10px;left:4px;top:3px;color:#253447;opacity:.75}
-.boardnav{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}.boardnav button{padding:8px 12px}.moveinfo{font-weight:700;text-align:center;flex:1}
-.tabs{display:flex;gap:7px;margin:12px 0}.tab{background:#22334a;color:var(--muted);border:1px solid #344a64}.tab.active{background:#28594f;color:#d9fff4;border-color:#3d8d7c}
-.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.metric{background:#0d1928;border:1px solid #293e56;border-radius:11px;padding:11px}.metric b{display:block;font-size:21px}.metric small{color:var(--muted)}
-.move-list{max-height:210px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#0d1928;border-radius:10px}.move{background:#1d3046;color:var(--text);border:1px solid #314963;padding:6px 8px;font-size:13px}.move.selected{background:#32665c;border-color:#68cdb5}
-.analysis{margin-top:14px;background:#0d1928;border-radius:12px;padding:14px;border:1px solid #2a3d54}.grade{font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--gold);text-transform:uppercase}.analysis h3{margin:5px 0 8px;font-size:20px}.analysis p{margin:7px 0;color:#d3dfed;line-height:1.5}.variation{font:13px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
-.progress{height:8px;background:#26374d;border-radius:10px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}
-footer{color:#8193a9;font-size:12px;margin-top:18px;line-height:1.5}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.board{max-width:500px}.square{font-size:clamp(29px,9vw,54px)}header{padding:18px}.metric b{font-size:18px}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filelabel input{display:none}.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.boardwrap{max-width:100%;margin:auto}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:4px solid #26384d;border-radius:6px;overflow:hidden}
+.square{display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(22px,5vw,46px);line-height:1;user-select:none}.light{background:#e8dfc9}.dark{background:#78947f}.whitepiece{color:#fff;text-shadow:0 1px 2px #17202a,1px 1px 1px #17202a,-1px -1px 1px #17202a}.blackpiece{color:#18202b;text-shadow:0 1px 1px #fff8}.coord{position:absolute;font-size:9px;left:3px;top:2px;color:#253447;opacity:.7}
+.boardnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.boardnav button{padding:8px 12px}.moveinfo{font-weight:700;text-align:center;flex:1;font-size:14px}
+.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tab{background:#22334a;color:var(--muted);border:1px solid #344a64;font-size:13px;padding:8px 10px}.tab.active{background:#28594f;color:#d9fff4;border-color:#3d8d7c}
+.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metric{background:#0d1928;border:1px solid #293e56;border-radius:10px;padding:10px}.metric b{display:block;font-size:18px}.metric small{color:var(--muted);font-size:11px}
+.move-list{max-height:180px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#0d1928;border-radius:10px}.move{background:#1d3046;color:var(--text);border:1px solid #314963;padding:5px 7px;font-size:12px}.move.selected{background:#32665c;border-color:#68cdb5}
+.analysis{margin-top:12px;background:#0d1928;border-radius:12px;padding:12px;border:1px solid #2a3d54}.grade{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--gold);text-transform:uppercase}.analysis h3{margin:4px 0 6px;font-size:17px}.analysis p{margin:6px 0;color:#d3dfed;line-height:1.45;font-size:13.5px}.variation{font:12.5px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+.progress{height:7px;background:#26374d;border-radius:10px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}
+footer{color:#8193a9;font-size:11.5px;margin-top:14px;line-height:1.45}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+.board{max-width:min(100%,420px)}
+.square{font-size:clamp(26px,8.5vw,48px)}
+header{padding:14px}
+.metric b{font-size:16px}
+.intro h1{font-size:clamp(20px,6vw,28px)}
+}
 </style><base href="./">
 </head>
 <body>
-<header><div class="brand">♟ Chess<span>Coach</span></div><div class="tag">BETA · TREINADOR DE XADREZ</div></header>
+<header><div class="brand">♟ Chess<span>Coach</span></div><div class="tag">BETA · TREINADOR</div></header>
 <main>
 <section class="intro"><h1>Entenda cada lance. Evolua de verdade.</h1><p>Importe uma partida PGN, analise com Stockfish e transforme erros em aprendizado.</p></section>
 <div class="layout">
 <section class="panel">
 <h2>1. Importar partida</h2>
-<textarea id="pgn" placeholder='Cole aqui seu PGN. Exemplo:
-[Event "Rapid"]
-[White "Você"]
-[Black "Adversário"]
-
-1. e4 e5 2. Nf3 Nc6 3. Bb5 a6'></textarea>
-<div class="actions"><label class="filelabel secondary">↑ Abrir arquivo .pgn<input id="file" type="file" accept=".pgn,.txt"></label><button id="load">Carregar partida</button></div>
-<div class="status" id="loadstatus">Aceita PGN padrão exportado do Chess.com ou Lichess.</div>
-<hr style="border:0;border-top:1px solid #2b3c52;margin:17px 0">
+<textarea id="pgn" placeholder='Cole aqui seu PGN. Exemplo:\n[Event "Rapid"]\n[White "Você"]\n[Black "Adversário"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6'></textarea>
+<div class="actions"><label class="filelabel secondary">↑ Abrir .pgn<input id="file" type="file" accept=".pgn,.txt"></label><button id="load">Carregar partida</button></div>
+<div class="status" id="loadstatus">Aceita PGN do Chess.com ou Lichess.</div>
+<hr style="border:0;border-top:1px solid #2b3c52;margin:14px 0">
 <h2>2. Configurar treinador</h2>
 <div class="tabs"><button class="tab active" data-mode="both">Professor + Treinador</button><button class="tab" data-mode="teacher">Professor</button><button class="tab" data-mode="coach">Treinador</button></div>
 <label class="muted" for="depth">Profundidade de análise</label>
-<select id="depth" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;background:#0b1726;color:#edf3fb;border:1px solid #344861"><option value="10">Rápida · profundidade 10</option><option value="13" selected>Equilibrada · profundidade 13</option><option value="16">Mais profunda · profundidade 16 (mais lenta)</option></select>
+<select id="depth" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;background:#0b1726;color:#edf3fb;border:1px solid #344861"><option value="10">Rápida · profundidade 10</option><option value="13" selected>Equilibrada · profundidade 13</option><option value="16">Mais profunda · profundidade 16</option></select>
 <div class="actions"><button id="analyze" disabled>▶ Analisar partida</button><button class="secondary" id="stop" disabled>Parar</button></div>
 <div class="progress"><div id="bar"></div></div><div class="status" id="enginestatus">O motor será carregado quando você iniciar a análise.</div>
-<footer>O Stockfish roda no seu navegador. A primeira utilização precisa baixar o motor; conexão com a internet é necessária.</footer>
+<footer>O Stockfish roda no seu navegador (versão Lite local).</footer>
 </section>
 <section class="panel">
 <h2>3. Tabuleiro e lances</h2>
 <div class="boardwrap"><div class="board" id="board" aria-label="Tabuleiro de xadrez"></div></div>
 <div class="boardnav"><button class="secondary" id="prev" disabled>← Anterior</button><div class="moveinfo" id="moveinfo">Importe uma partida</div><button class="secondary" id="next" disabled>Próximo →</button></div>
-<h2 style="margin-top:19px">Lances da partida</h2><div class="move-list" id="moves"><span class="muted">Seus lances aparecerão aqui.</span></div>
+<h2 style="margin-top:16px">Lances da partida</h2><div class="move-list" id="moves"><span class="muted">Seus lances aparecerão aqui.</span></div>
 <div class="metricrow"><div class="metric"><b id="accuracy">—</b><small>Precisão estimada</small></div><div class="metric"><b id="mistakes">—</b><small>Erros / gafes</small></div><div class="metric"><b id="analyzed">0/0</b><small>Lances analisados</small></div></div>
 <div class="analysis" id="report"><div class="grade">Seu treinador</div><h3>Pronto para começar?</h3><p>Depois da análise, selecione qualquer lance para ver a avaliação do Stockfish, a melhor alternativa e uma explicação didática.</p></div>
 </section></div>
-<footer style="margin-top:18px">Classificações são estimativas baseadas na perda de avaliação do motor. “Brilhante” e “de livro” exigem critérios adicionais e não são declarações oficiais do Chess.com. O motor e a biblioteca de regras são projetos de terceiros.</footer>
+<footer style="margin-top:16px">Classificações são estimativas baseadas na perda de avaliação do motor. Não são declarações oficiais do Chess.com.</footer>
 </main>
 <script type="module">
 import { Chess } from 'chess.js';
 const $=id=>document.getElementById(id);
 let game=null, history=[], idx=0, worker=null, mode='both', results=[], stopFlag=false, busy=false;
-const pieces={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞'};
+const pieces={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const files='abcdefgh';
 function renderBoard(fen){
  const board=fen.split(' ')[0].split('/').flatMap(row=>{let a=[];for(const c of row){if(/[1-8]/.test(c))a.push(...Array(+c).fill('.'));else a.push(c)}return a});
  $('board').innerHTML='';
- board.forEach((p,i)=>{let sq=document.createElement('div');sq.className='square '+(((Math.floor(i/8)+i%8)%2)?'light':'dark');if(p!=='.'){let span=document.createElement('span');span.textContent=pieces[p];span.className=p===p.toUpperCase()?'whitepiece':'blackpiece';sq.append(span)}if(i%8===0){let c=document.createElement('small');c.className='coord';c.textContent=8-Math.floor(i/8);sq.append(c)}if(i>=56){let c=document.createElement('small');c.className='coord';c.style.left='auto';c.style.right='4px';c.style.top='auto';c.style.bottom='2px';c.textContent=files[i%8];sq.append(c)}$('board').append(sq)});
+ board.forEach((p,i)=>{let sq=document.createElement('div');sq.className='square '+(((Math.floor(i/8)+i%8)%2)?'light':'dark');if(p!=='.'){let span=document.createElement('span');span.textContent=pieces[p]||p;span.className=p===p.toUpperCase()?'whitepiece':'blackpiece';sq.append(span)}if(i%8===0){let c=document.createElement('small');c.className='coord';c.textContent=8-Math.floor(i/8);sq.append(c)}if(i>=56){let c=document.createElement('small');c.className='coord';c.style.left='auto';c.style.right='3px';c.style.top='auto';c.style.bottom='1px';c.textContent=files[i%8];sq.append(c)}$('board').append(sq)});
 }
 function showPosition(){if(!history.length)return;renderBoard(idx===0?history[0].before:history[idx-1].after);$('moveinfo').textContent=idx===0?'Posição inicial':`Lance ${idx} · ${history[idx-1].san}`;$('prev').disabled=idx===0;$('next').disabled=idx===history.length;document.querySelectorAll('.move').forEach((b,i)=>b.classList.toggle('selected',i===idx-1));showReport();}
 function showReport(){
@@ -93,8 +95,20 @@ $('load').onclick=()=>{
  }catch(e){$('loadstatus').textContent='Erro ao ler PGN: '+e.message}
 };
 $('prev').onclick=()=>{idx=Math.max(0,idx-1);showPosition()};$('next').onclick=()=>{idx=Math.min(history.length,idx+1);showPosition()};
-function getWorker(){if(worker)return Promise.resolve(worker);return new Promise((resolve,reject)=>{try{const base='https://cdn.jsdelivr.net/npm/stockfish@19.0.1/bin/';const boot=`self.Module={locateFile:(path)=>'${base}'+path};importScripts('${base}stockfish-19-lite-single.js');`;const blob=new Blob([boot],{type:'text/javascript'});worker=new Worker(URL.createObjectURL(blob));let ready=false;const timer=setTimeout(()=>reject(Error('O motor demorou para iniciar. Verifique a conexão e tente novamente.')),30000);worker.onmessage=e=>{let s=String(e.data);if(s==='uciok'&&!ready){worker.postMessage('isready')}if(s==='readyok'&&!ready){ready=true;clearTimeout(timer);resolve(worker)}};worker.onerror=()=>reject(Error('Não foi possível carregar Stockfish.'));worker.postMessage('uci')}catch(e){reject(e)}})}
-function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{let s=String(e.data);let m=s.match(/info depth (\d+).*?score (cp|mate) (-?\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
+function getWorker(){if(worker)return Promise.resolve(worker);return new Promise((resolve,reject)=>{
+ try{
+  const base=new URL('./vendor/',import.meta.url).href;
+  const boot=`self.Module={locateFile:(path)=>'${base}'+path};importScripts('${base}stockfish-19-lite-single.js');`;
+  const blob=new Blob([boot],{type:'text/javascript'});
+  worker=new Worker(URL.createObjectURL(blob));
+  let ready=false;
+  const timer=setTimeout(()=>reject(Error('O motor demorou para iniciar. Tente novamente.')),30000);
+  worker.onmessage=e=>{let s=String(e.data);if(s==='uciok'&&!ready){worker.postMessage('isready')}if(s==='readyok'&&!ready){ready=true;clearTimeout(timer);resolve(worker)}};
+  worker.onerror=()=>reject(Error('Não foi possível carregar Stockfish.'));
+  worker.postMessage('uci');
+ }catch(e){reject(e)}
+})}
+function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{let s=String(e.data);let m=s.match(/info depth (\\d+).*?score (cp|mate) (-?\\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
 function scoreWhite(info){if(!info)return 0;if(info.type==='mate')return info.score>0?10000:-10000;return info.score}
 function sanFor(fen,uci){try{let g=new Chess(fen);return g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'})?.san||uci}catch{return uci}}
 function classify(loss,best,played){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Excelente';if(loss<=60)return 'Bom';if(loss<=120)return 'Imprecisão';if(loss<=250)return 'Erro';return 'Gafe'}
