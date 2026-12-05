@@ -4,34 +4,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chess Coach</title>
 <style>
-:root{--bg:#0b1220;--panel:#131f32;--panel2:#1b2a40;--text:#edf3fb;--muted:#9fb0c5;--accent:#67d5b5;--gold:#f3c969;--red:#f08080}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b3049 0,#0b1220 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-header{padding:18px max(14px,calc((100vw - 1180px)/2));border-bottom:1px solid #26374d;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--accent);border:1px solid #326b65;padding:4px 8px;border-radius:30px;white-space:nowrap}
-main{max-width:1180px;margin:18px auto;padding:0 14px 40px}.intro{margin-bottom:16px}.intro h1{font-size:clamp(22px,5vw,34px);margin:0 0 6px;line-height:1.15}.intro p{color:var(--muted);margin:0;font-size:14px}
-.layout{display:grid;grid-template-columns:minmax(280px,420px) minmax(280px,1fr);gap:14px;align-items:start}
-.panel{background:linear-gradient(160deg,#17263a,#111c2d);border:1px solid #2a3b52;border-radius:16px;padding:14px;box-shadow:0 12px 30px #0003}
-h2{font-size:16px;margin:0 0 10px}.muted{color:var(--muted)}textarea{width:100%;min-height:120px;background:#0a1422;color:var(--text);border:1px solid #344861;border-radius:10px;padding:11px;resize:vertical;font:12.5px ui-monospace,monospace}
-button,.filelabel{border:0;border-radius:10px;background:var(--accent);color:#06251f;padding:10px 13px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+:root{--bg:#0b1220;--panel:#131f32;--text:#edf3fb;--muted:#9fb0c5;--accent:#67d5b5;--gold:#f3c969}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b3049 0,#0b1220 45%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:16px max(14px,calc((100vw - 1100px)/2));border-bottom:1px solid #26374d;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--accent);border:1px solid #326b65;padding:4px 9px;border-radius:20px}
+main{max-width:1100px;margin:16px auto;padding:0 14px 36px}.intro{margin-bottom:14px}.intro h1{font-size:clamp(22px,5vw,32px);margin:0 0 6px;line-height:1.15}.intro p{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(280px,400px) minmax(280px,1fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(165deg,#17263a,#111c2d);border:1px solid #2a3b52;border-radius:16px;padding:14px;box-shadow:0 12px 28px #00000040}
+h2{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}textarea{width:100%;min-height:110px;background:#0a1422;color:var(--text);border:1px solid #344861;border-radius:10px;padding:11px;resize:vertical;font:12.5px ui-monospace,Menlo,monospace}
+button,.filelabel{border:0;border-radius:10px;background:var(--accent);color:#06251f;padding:10px 13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 button.secondary,.filelabel.secondary{background:#263950;color:var(--text);border:1px solid #3a506a}button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filelabel input{display:none}.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
-.boardwrap{max-width:100%;margin:auto}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:4px solid #26384d;border-radius:6px;overflow:hidden}
-.square{display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(22px,5vw,46px);line-height:1;user-select:none}.light{background:#e8dfc9}.dark{background:#78947f}.whitepiece{color:#fff;text-shadow:0 1px 2px #17202a,1px 1px 1px #17202a,-1px -1px 1px #17202a}.blackpiece{color:#18202b;text-shadow:0 1px 1px #fff8}.coord{position:absolute;font-size:9px;left:3px;top:2px;color:#253447;opacity:.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filelabel input{display:none}.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:18px}
+.boardwrap{max-width:min(100%,480px);margin:0 auto}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:3px solid #1a2a3d;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
+.square{display:flex;align-items:center;justify-content:center;position:relative;user-select:none}.light{background:#ebecd0}.dark{background:#779556}.square img{width:88%;height:88%;object-fit:contain;pointer-events:none;display:block}
+.coord{position:absolute;font-size:9px;font-weight:600;opacity:.55;pointer-events:none}.coord.file{right:3px;bottom:1px}.coord.rank{left:3px;top:1px}.light .coord{color:#779556}.dark .coord{color:#ebecd0}
 .boardnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.boardnav button{padding:8px 12px}.moveinfo{font-weight:700;text-align:center;flex:1;font-size:14px}
 .tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tab{background:#22334a;color:var(--muted);border:1px solid #344a64;font-size:13px;padding:8px 10px}.tab.active{background:#28594f;color:#d9fff4;border-color:#3d8d7c}
 .metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metric{background:#0d1928;border:1px solid #293e56;border-radius:10px;padding:10px}.metric b{display:block;font-size:18px}.metric small{color:var(--muted);font-size:11px}
-.move-list{max-height:180px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#0d1928;border-radius:10px}.move{background:#1d3046;color:var(--text);border:1px solid #314963;padding:5px 7px;font-size:12px}.move.selected{background:#32665c;border-color:#68cdb5}
-.analysis{margin-top:12px;background:#0d1928;border-radius:12px;padding:12px;border:1px solid #2a3d54}.grade{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--gold);text-transform:uppercase}.analysis h3{margin:4px 0 6px;font-size:17px}.analysis p{margin:6px 0;color:#d3dfed;line-height:1.45;font-size:13.5px}.variation{font:12.5px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+.move-list{max-height:170px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#0d1928;border-radius:10px}.move{background:#1d3046;color:var(--text);border:1px solid #314963;padding:5px 7px;font-size:12px}.move.selected{background:#32665c;border-color:#68cdb5}
+.analysis{margin-top:12px;background:#0d1928;border-radius:12px;padding:12px;border:1px solid #2a3d54}.grade{font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--gold);text-transform:uppercase}.analysis h3{margin:4px 0 6px;font-size:17px}.analysis p{margin:6px 0;color:#d3dfed;line-height:1.45;font-size:13.5px}.variation{font:12.5px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
 .progress{height:7px;background:#26374d;border-radius:10px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}
-footer{color:#8193a9;font-size:11.5px;margin-top:14px;line-height:1.45}
-@media(max-width:820px){
-.layout{grid-template-columns:1fr}
-.board{max-width:min(100%,420px)}
-.square{font-size:clamp(26px,8.5vw,48px)}
-header{padding:14px}
-.metric b{font-size:16px}
-.intro h1{font-size:clamp(20px,6vw,28px)}
-}
+footer{color:#8193a9;font-size:11.5px;margin-top:12px;line-height:1.45}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.boardwrap{max-width:min(100%,420px)}.header,.intro h1{font-size:clamp(20px,6vw,28px)}}
 </style><base href="./">
 </head>
 <body>
@@ -41,84 +35,108 @@ header{padding:14px}
 <div class="layout">
 <section class="panel">
 <h2>1. Importar partida</h2>
-<textarea id="pgn" placeholder='Cole aqui seu PGN. Exemplo:\n[Event "Rapid"]\n[White "Você"]\n[Black "Adversário"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6'></textarea>
+<textarea id="pgn" placeholder='Cole aqui seu PGN&#10;[Event "Rapid"]&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
 <div class="actions"><label class="filelabel secondary">↑ Abrir .pgn<input id="file" type="file" accept=".pgn,.txt"></label><button id="load">Carregar partida</button></div>
 <div class="status" id="loadstatus">Aceita PGN do Chess.com ou Lichess.</div>
 <hr style="border:0;border-top:1px solid #2b3c52;margin:14px 0">
 <h2>2. Configurar treinador</h2>
 <div class="tabs"><button class="tab active" data-mode="both">Professor + Treinador</button><button class="tab" data-mode="teacher">Professor</button><button class="tab" data-mode="coach">Treinador</button></div>
 <label class="muted" for="depth">Profundidade de análise</label>
-<select id="depth" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;background:#0b1726;color:#edf3fb;border:1px solid #344861"><option value="10">Rápida · profundidade 10</option><option value="13" selected>Equilibrada · profundidade 13</option><option value="16">Mais profunda · profundidade 16</option></select>
+<select id="depth" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;background:#0b1726;color:#edf3fb;border:1px solid #344861"><option value="10">Rápida · 10</option><option value="13" selected>Equilibrada · 13</option><option value="16">Profunda · 16</option></select>
 <div class="actions"><button id="analyze" disabled>▶ Analisar partida</button><button class="secondary" id="stop" disabled>Parar</button></div>
 <div class="progress"><div id="bar"></div></div><div class="status" id="enginestatus">O motor será carregado quando você iniciar a análise.</div>
-<footer>O Stockfish roda no seu navegador (versão Lite local).</footer>
+<footer>Stockfish Lite roda no navegador.</footer>
 </section>
 <section class="panel">
 <h2>3. Tabuleiro e lances</h2>
-<div class="boardwrap"><div class="board" id="board" aria-label="Tabuleiro de xadrez"></div></div>
+<div class="boardwrap"><div class="board" id="board" aria-label="Tabuleiro"></div></div>
 <div class="boardnav"><button class="secondary" id="prev" disabled>← Anterior</button><div class="moveinfo" id="moveinfo">Importe uma partida</div><button class="secondary" id="next" disabled>Próximo →</button></div>
-<h2 style="margin-top:16px">Lances da partida</h2><div class="move-list" id="moves"><span class="muted">Seus lances aparecerão aqui.</span></div>
-<div class="metricrow"><div class="metric"><b id="accuracy">—</b><small>Precisão estimada</small></div><div class="metric"><b id="mistakes">—</b><small>Erros / gafes</small></div><div class="metric"><b id="analyzed">0/0</b><small>Lances analisados</small></div></div>
-<div class="analysis" id="report"><div class="grade">Seu treinador</div><h3>Pronto para começar?</h3><p>Depois da análise, selecione qualquer lance para ver a avaliação do Stockfish, a melhor alternativa e uma explicação didática.</p></div>
+<h2 style="margin-top:14px">Lances da partida</h2><div class="move-list" id="moves"><span class="muted">Seus lances aparecerão aqui.</span></div>
+<div class="metricrow"><div class="metric"><b id="accuracy">—</b><small>Precisão</small></div><div class="metric"><b id="mistakes">—</b><small>Erros / gafes</small></div><div class="metric"><b id="analyzed">0/0</b><small>Analisados</small></div></div>
+<div class="analysis" id="report"><div class="grade">Seu treinador</div><h3>Pronto para começar?</h3><p>Depois da análise, selecione qualquer lance para ver a avaliação e a melhor alternativa.</p></div>
 </section></div>
-<footer style="margin-top:16px">Classificações são estimativas baseadas na perda de avaliação do motor. Não são declarações oficiais do Chess.com.</footer>
+<footer style="margin-top:14px">Classificações são estimativas do motor. Não são oficiais do Chess.com.</footer>
 </main>
 <script type="module">
 import { Chess } from 'chess.js';
 const $=id=>document.getElementById(id);
-let game=null, history=[], idx=0, worker=null, mode='both', results=[], stopFlag=false, busy=false;
-const pieces={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+let history=[], idx=0, worker=null, mode='both', results=[], stopFlag=false, busy=false;
 const files='abcdefgh';
+const pieceMap={K:'wk',Q:'wq',R:'wr',B:'wb',N:'wn',P:'wp',k:'bk',q:'bq',r:'br',b:'bb',n:'bn',p:'bp'};
+const pieceUrl=code=>`https://images.chesscomfiles.com/chess-themes/pieces/neo/150/${code}.png`;
 function renderBoard(fen){
  const board=fen.split(' ')[0].split('/').flatMap(row=>{let a=[];for(const c of row){if(/[1-8]/.test(c))a.push(...Array(+c).fill('.'));else a.push(c)}return a});
- $('board').innerHTML='';
- board.forEach((p,i)=>{let sq=document.createElement('div');sq.className='square '+(((Math.floor(i/8)+i%8)%2)?'light':'dark');if(p!=='.'){let span=document.createElement('span');span.textContent=pieces[p]||p;span.className=p===p.toUpperCase()?'whitepiece':'blackpiece';sq.append(span)}if(i%8===0){let c=document.createElement('small');c.className='coord';c.textContent=8-Math.floor(i/8);sq.append(c)}if(i>=56){let c=document.createElement('small');c.className='coord';c.style.left='auto';c.style.right='3px';c.style.top='auto';c.style.bottom='1px';c.textContent=files[i%8];sq.append(c)}$('board').append(sq)});
+ const el=$('board');el.innerHTML='';
+ board.forEach((p,i)=>{
+  const sq=document.createElement('div');
+  const isLight=((Math.floor(i/8)+i%8)%2)===0;
+  sq.className='square '+(isLight?'light':'dark');
+  if(p!=='.'){const img=document.createElement('img');img.src=pieceUrl(pieceMap[p]);img.alt=p;img.draggable=false;sq.append(img)}
+  if(i%8===0){const c=document.createElement('small');c.className='coord rank';c.textContent=8-Math.floor(i/8);sq.append(c)}
+  if(i>=56){const c=document.createElement('small');c.className='coord file';c.textContent=files[i%8];sq.append(c)}
+  el.append(sq);
+ });
 }
 function showPosition(){if(!history.length)return;renderBoard(idx===0?history[0].before:history[idx-1].after);$('moveinfo').textContent=idx===0?'Posição inicial':`Lance ${idx} · ${history[idx-1].san}`;$('prev').disabled=idx===0;$('next').disabled=idx===history.length;document.querySelectorAll('.move').forEach((b,i)=>b.classList.toggle('selected',i===idx-1));showReport();}
 function showReport(){
- const r=results[idx-1];if(!r){$('report').innerHTML='<div class="grade">Seu treinador</div><h3>'+ (idx===0?'Posição inicial':'Lance ainda não analisado')+'</h3><p>Execute a análise para receber explicações deste lance.</p>';return}
- const title=r.grade, desc=explain(r,history[idx-1]);$('report').innerHTML=`<div class="grade">${title}</div><h3>${history[idx-1].san} ${r.loss!=null?'· '+(r.loss/100).toFixed(2)+' peões de perda':''}</h3><p>${desc}</p><p><b>Melhor alternativa:</b> <span class="variation">${r.bestSan||r.bestmove||'—'}</span></p><p><b>Avaliação do motor:</b> ${r.evalText||'—'}</p>${mode!=='teacher'?`<p><b>Treino sugerido:</b> ${trainingTip(r,history[idx-1])}</p>`:''}`;
+ const r=results[idx-1];if(!r){$('report').innerHTML='<div class="grade">Seu treinador</div><h3>'+(idx===0?'Posição inicial':'Lance ainda não analisado')+'</h3><p>Execute a análise para receber explicações.</p>';return}
+ $('report').innerHTML=`<div class="grade">${r.grade}</div><h3>${history[idx-1].san}${r.loss!=null?' · '+(r.loss/100).toFixed(2)+' peões':''}</h3><p>${explain(r)}</p><p><b>Melhor alternativa:</b> <span class="variation">${r.bestSan||r.bestmove||'—'}</span></p><p><b>Avaliação:</b> ${r.evalText||'—'}</p>${mode!=='teacher'?`<p><b>Treino:</b> ${trainingTip(r)}</p>`:''}`;
 }
-function explain(r,m){
- if(mode==='coach')return r.loss>120?'Este lance mudou bastante a avaliação. Revise o que ficou desprotegido e procure ameaças imediatas do adversário.':r.loss>50?'Havia uma opção mais forte. Compare o lance jogado com a alternativa e identifique a diferença tática ou posicional.':'Lance consistente. Continue procurando ameaças, peças indefesas e melhorias de atividade.';
- if(r.grade==='Gafe'||r.grade==='Erro')return `O motor encontrou uma resposta claramente mais forte. Antes de jogar, confira xeques, capturas e ameaças do adversário. A alternativa preservava aproximadamente ${(r.loss/100).toFixed(1)} peões de avaliação.`;
- if(r.grade==='Imprecisão')return 'Não é um desastre, mas você cedeu parte da vantagem. Compare as casas controladas, a segurança do rei e a atividade das peças.';
- if(r.grade==='Melhor lance'||r.grade==='Excelente')return 'Muito bem! Você encontrou um lance que mantém ou aumenta a força da posição. Tente explicar qual ameaça ou melhoria ele cria.';
- return 'Lance razoável. O próximo passo é comparar seus planos com a continuação sugerida pelo motor.';
+function explain(r){
+ if(mode==='coach')return r.loss>120?'Lance que mudou bastante a avaliação. Revise ameaças e peças desprotegidas.':r.loss>50?'Havia opção mais forte. Compare com a alternativa.':'Lance consistente.';
+ if(r.grade==='Gafe'||r.grade==='Erro')return `O motor encontrou resposta bem mais forte (~${(r.loss/100).toFixed(1)} peões). Confira xeques, capturas e ameaças.`;
+ if(r.grade==='Imprecisão')return 'Cedeu parte da vantagem. Compare controle de casas e atividade.';
+ if(r.grade==='Melhor lance'||r.grade==='Excelente')return 'Ótimo lance! Tente explicar a ideia por trás dele.';
+ return 'Lance razoável. Compare com a continuação do motor.';
 }
-function trainingTip(r,m){return r.loss>100?'Faça 5 exercícios de tática e revise esta posição sem olhar a solução.':r.loss>40?'Treine cálculo de 2 a 3 lances e confira peças penduradas.':'Estude planos típicos da estrutura de peões desta abertura.'}
+function trainingTip(r){return r.loss>100?'Faça 5 exercícios de tática nesta estrutura.':r.loss>40?'Treine cálculo de 2–3 lances.':'Estude planos típicos desta abertura.';}
 function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));showReport()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-$('file').onchange=async e=>{let f=e.target.files[0];if(f)$('pgn').value=await f.text()};
-$('load').onclick=()=>{
- try{let g=new Chess();g.loadPgn($('pgn').value.trim());let hist=g.history({verbose:true});if(!hist.length)throw Error('Não encontrei lances no PGN.');history=hist;game=g;idx=0;results=[];$('loadstatus').textContent=`Partida carregada: ${hist.length} meios-lances.`;$('analyze').disabled=false;$('moves').innerHTML='';hist.forEach((m,i)=>{let b=document.createElement('button');b.className='move';b.textContent=(m.color==='w'?`${Math.ceil((i+1)/2)}. `:'')+m.san;b.onclick=()=>{idx=i+1;showPosition()};$('moves').append(b)});showPosition();$('accuracy').textContent='—';$('mistakes').textContent='—';$('analyzed').textContent=`0/${hist.length}`;
- }catch(e){$('loadstatus').textContent='Erro ao ler PGN: '+e.message}
-};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('pgn').value=await f.text()};
+$('load').onclick=()=>{try{const g=new Chess();g.loadPgn($('pgn').value.trim());const hist=g.history({verbose:true});if(!hist.length)throw Error('Não encontrei lances no PGN.');history=hist;idx=0;results=[];$('loadstatus').textContent=`Partida carregada: ${hist.length} meios-lances.`;$('analyze').disabled=false;$('moves').innerHTML='';hist.forEach((m,i)=>{const b=document.createElement('button');b.className='move';b.textContent=(m.color==='w'?`${Math.ceil((i+1)/2)}. `:'')+m.san;b.onclick=()=>{idx=i+1;showPosition()};$('moves').append(b)});showPosition();$('accuracy').textContent='—';$('mistakes').textContent='—';$('analyzed').textContent=`0/${hist.length}`;}catch(e){$('loadstatus').textContent='Erro ao ler PGN: '+e.message}};
 $('prev').onclick=()=>{idx=Math.max(0,idx-1);showPosition()};$('next').onclick=()=>{idx=Math.min(history.length,idx+1);showPosition()};
 function getWorker(){if(worker)return Promise.resolve(worker);return new Promise((resolve,reject)=>{
  try{
-  const base=new URL('./vendor/',import.meta.url).href;
-  const boot=`self.Module={locateFile:(path)=>'${base}'+path};importScripts('${base}stockfish-19-lite-single.js');`;
-  const blob=new Blob([boot],{type:'text/javascript'});
-  worker=new Worker(URL.createObjectURL(blob));
+  // Path must be relative to the site root (not the /assets/ JS file)
+  const base=new URL('vendor/', document.baseURI || window.location.href).href;
+  const boot=`self.Module={locateFile:(p)=>'${base}'+p};importScripts('${base}stockfish-19-lite-single.js');`;
+  worker=new Worker(URL.createObjectURL(new Blob([boot],{type:'text/javascript'})));
   let ready=false;
-  const timer=setTimeout(()=>reject(Error('O motor demorou para iniciar. Tente novamente.')),30000);
-  worker.onmessage=e=>{let s=String(e.data);if(s==='uciok'&&!ready){worker.postMessage('isready')}if(s==='readyok'&&!ready){ready=true;clearTimeout(timer);resolve(worker)}};
+  const timer=setTimeout(()=>reject(Error('O motor demorou para iniciar. Tente de novo.')),25000);
+  worker.onmessage=e=>{const s=String(e.data);if(s==='uciok'&&!ready)worker.postMessage('isready');if(s==='readyok'&&!ready){ready=true;clearTimeout(timer);resolve(worker)}};
   worker.onerror=()=>reject(Error('Não foi possível carregar Stockfish.'));
   worker.postMessage('uci');
  }catch(e){reject(e)}
 })}
-function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{let s=String(e.data);let m=s.match(/info depth (\d+).*?score (cp|mate) (-?\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
+function search(fen,depth){return new Promise((resolve,reject)=>{let last=null;const handler=e=>{const s=String(e.data);const m=s.match(/info depth (\d+).*?score (cp|mate) (-?\d+)/);if(m)last={depth:+m[1],type:m[2],score:+m[3]};if(s.startsWith('bestmove')){worker.removeEventListener('message',handler);resolve({bestmove:s.split(/\s+/)[1],info:last})}};worker.addEventListener('message',handler);worker.postMessage('position fen '+fen);worker.postMessage('go depth '+depth);if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}})}
 function scoreWhite(info){if(!info)return 0;if(info.type==='mate')return info.score>0?10000:-10000;return info.score}
-function sanFor(fen,uci){try{let g=new Chess(fen);return g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'})?.san||uci}catch{return uci}}
-function classify(loss,best,played){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Excelente';if(loss<=60)return 'Bom';if(loss<=120)return 'Imprecisão';if(loss<=250)return 'Erro';return 'Gafe'}
+function sanFor(fen,uci){try{return new Chess(fen).move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'})?.san||uci}catch{return uci}}
+function classify(loss){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Excelente';if(loss<=60)return 'Bom';if(loss<=120)return 'Imprecisão';if(loss<=250)return 'Erro';return 'Gafe'}
 $('stop').onclick=()=>{stopFlag=true;if(worker)worker.postMessage('stop')};
 $('analyze').onclick=async()=>{
  if(!history.length||busy)return;busy=true;stopFlag=false;results=[];$('analyze').disabled=true;$('stop').disabled=false;$('enginestatus').textContent='Carregando Stockfish…';
- try{await getWorker();let depth=+$('depth').value;for(let i=0;i<history.length;i++){if(stopFlag)break;let m=history[i],pre=await search(m.before,depth);if(stopFlag)break;let post=await search(m.after,depth);let bestForMover=scoreWhite(pre.info);let playedForMover=-scoreWhite(post.info);let loss=Math.max(0,bestForMover-playedForMover);let bestSan=sanFor(m.before,pre.bestmove);let evalText=pre.info?.type==='mate'?`mate em ${pre.info.score}`:`${(scoreWhite(pre.info)/100).toFixed(2)} (perspectiva das brancas)`;let grade=classify(loss,bestSan,m.san);results.push({loss,bestmove:pre.bestmove,bestSan,grade,evalText});let done=i+1;$('bar').style.width=(done/history.length*100)+'%';$('analyzed').textContent=`${done}/${history.length}`;$('enginestatus').textContent=`Analisando lance ${done} de ${history.length}…`;idx=done;showPosition()}
- const n=results.length;let bad=results.filter(x=>x.loss>120).length;let avg=n?results.reduce((a,x)=>a+x.loss,0)/n:0;$('mistakes').textContent=bad;$('accuracy').textContent=n?Math.max(0,Math.round(100-avg/8))+'%':'—';$('enginestatus').textContent=stopFlag?'Análise interrompida.':`Análise concluída: ${n} lances avaliados.`;if(n&&idx===history.length)showPosition();
- }catch(e){$('enginestatus').textContent=e.message||'Falha na análise.'}
+ try{
+  await getWorker();
+  const depth=+$('depth').value;
+  for(let i=0;i<history.length;i++){
+   if(stopFlag)break;
+   const m=history[i];
+   const pre=await search(m.before,depth);if(stopFlag)break;
+   const post=await search(m.after,depth);
+   const bestForMover=scoreWhite(pre.info);
+   const playedForMover=-scoreWhite(post.info);
+   const loss=Math.max(0,bestForMover-playedForMover);
+   const bestSan=sanFor(m.before,pre.bestmove);
+   const evalText=pre.info?.type==='mate'?`mate em ${pre.info.score}`:`${(scoreWhite(pre.info)/100).toFixed(2)} (brancas)`;
+   results.push({loss,bestmove:pre.bestmove,bestSan,grade:classify(loss),evalText});
+   const done=i+1;$('bar').style.width=(done/history.length*100)+'%';$('analyzed').textContent=`${done}/${history.length}`;$('enginestatus').textContent=`Analisando ${done}/${history.length}…`;idx=done;showPosition();
+  }
+  const n=results.length;const bad=results.filter(x=>x.loss>120).length;const avg=n?results.reduce((a,x)=>a+x.loss,0)/n:0;
+  $('mistakes').textContent=bad;$('accuracy').textContent=n?Math.max(0,Math.round(100-avg/8))+'%':'—';
+  $('enginestatus').textContent=stopFlag?'Análise interrompida.':`Análise concluída: ${n} lances.`;
+  if(n&&idx===history.length)showPosition();
+ }catch(e){$('enginestatus').textContent=e.message||'Falha na análise.';console.error(e)}
  finally{busy=false;$('analyze').disabled=false;$('stop').disabled=true}
 };
-renderBoard('8/8/8/8/8/8/8/8');
+renderBoard('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
 </script></body></html>
