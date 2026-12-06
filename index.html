@@ -4,58 +4,137 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chess Coach</title>
 <style>
-:root{--bg:#0b1220;--panel:#131f32;--text:#edf3fb;--muted:#9fb0c5;--accent:#67d5b5;--gold:#f3c969}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b3049 0,#0b1220 45%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-header{padding:16px max(14px,calc((100vw - 1100px)/2));border-bottom:1px solid #26374d;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--accent);border:1px solid #326b65;padding:4px 9px;border-radius:20px}
-main{max-width:1100px;margin:16px auto;padding:0 14px 36px}.intro{margin-bottom:14px}.intro h1{font-size:clamp(22px,5vw,32px);margin:0 0 6px;line-height:1.15}.intro p{color:var(--muted);margin:0;font-size:14px}
-.layout{display:grid;grid-template-columns:minmax(280px,400px) minmax(280px,1fr);gap:14px;align-items:start}
-.panel{background:linear-gradient(165deg,#17263a,#111c2d);border:1px solid #2a3b52;border-radius:16px;padding:14px;box-shadow:0 12px 28px #00000040}
-h2{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}textarea{width:100%;min-height:110px;background:#0a1422;color:var(--text);border:1px solid #344861;border-radius:10px;padding:11px;resize:vertical;font:12.5px ui-monospace,Menlo,monospace}
-button,.filelabel{border:0;border-radius:10px;background:var(--accent);color:#06251f;padding:10px 13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
-button.secondary,.filelabel.secondary{background:#263950;color:var(--text);border:1px solid #3a506a}button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filelabel input{display:none}.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:18px}
-.boardwrap{max-width:min(100%,480px);margin:0 auto}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:3px solid #1a2a3d;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
-.square{display:flex;align-items:center;justify-content:center;position:relative;user-select:none}.light{background:#ebecd0}.dark{background:#779556}.square img{width:88%;height:88%;object-fit:contain;pointer-events:none;display:block}
-.coord{position:absolute;font-size:9px;font-weight:600;opacity:.55;pointer-events:none}.coord.file{right:3px;bottom:1px}.coord.rank{left:3px;top:1px}.light .coord{color:#779556}.dark .coord{color:#ebecd0}
-.boardnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.boardnav button{padding:8px 12px}.moveinfo{font-weight:700;text-align:center;flex:1;font-size:14px}
-.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tab{background:#22334a;color:var(--muted);border:1px solid #344a64;font-size:13px;padding:8px 10px}.tab.active{background:#28594f;color:#d9fff4;border-color:#3d8d7c}
-.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metric{background:#0d1928;border:1px solid #293e56;border-radius:10px;padding:10px}.metric b{display:block;font-size:18px}.metric small{color:var(--muted);font-size:11px}
-.move-list{max-height:170px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#0d1928;border-radius:10px}.move{background:#1d3046;color:var(--text);border:1px solid #314963;padding:5px 7px;font-size:12px}.move.selected{background:#32665c;border-color:#68cdb5}
-.analysis{margin-top:12px;background:#0d1928;border-radius:12px;padding:12px;border:1px solid #2a3d54}.grade{font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--gold);text-transform:uppercase}.analysis h3{margin:4px 0 6px;font-size:17px}.analysis p{margin:6px 0;color:#d3dfed;line-height:1.45;font-size:13.5px}.variation{font:12.5px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
-.progress{height:7px;background:#26374d;border-radius:10px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .2s}
-footer{color:#8193a9;font-size:11.5px;margin-top:12px;line-height:1.45}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.boardwrap{max-width:min(100%,420px)}}
+:root{
+  --bg:#312e2b; --panel:#262421; --panel2:#1f1e1c; --text:#fff; --muted:#b0a99f;
+  --accent:#81b64c; --gold:#f7c631; --red:#fa412d; --orange:#ffa759; --blue:#95b1e8;
+  --light:#ebecd0; --dark:#779556;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:12px 16px;background:#21201d;border-bottom:1px solid #3d3a36;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:800}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid #4a4742;padding:3px 8px;border-radius:4px}
+main{max-width:1080px;margin:0 auto;padding:12px 12px 32px}
+.layout{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:12px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:8px;padding:12px}
+h2{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+textarea{width:100%;min-height:90px;background:var(--panel2);color:var(--text);border:1px solid #3d3a36;border-radius:6px;padding:10px;resize:vertical;font:12.5px ui-monospace,Menlo,monospace}
+button,.filelabel{border:0;border-radius:6px;background:var(--accent);color:#1a1a1a;padding:9px 12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+button.secondary,.filelabel.secondary{background:#3d3a36;color:var(--text)}button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.filelabel input{display:none}
+.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:16px}
+select{width:100%;margin-top:4px;padding:9px;border-radius:6px;background:var(--panel2);color:var(--text);border:1px solid #3d3a36}
+
+/* Board + eval */
+.board-area{display:flex;gap:6px;align-items:stretch;max-width:520px;margin:0 auto}
+.evalbar{width:18px;background:#4a4742;border-radius:4px;position:relative;overflow:hidden;flex-shrink:0}
+.evalfill{position:absolute;left:0;right:0;bottom:0;background:#fff;transition:height .25s}
+.evaltext{position:absolute;left:0;right:0;top:4px;font-size:9px;font-weight:700;text-align:center;color:#111;z-index:2;pointer-events:none}
+.boardwrap{position:relative;flex:1;aspect-ratio:1}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%;border-radius:2px;overflow:hidden}
+.square{display:flex;align-items:center;justify-content:center;position:relative;user-select:none}
+.light{background:var(--light)}.dark{background:var(--dark)}
+.square img{width:90%;height:90%;object-fit:contain;pointer-events:none;position:relative;z-index:2}
+.hl-from{box-shadow:inset 0 0 0 100px #f6f66966}
+.hl-to{box-shadow:inset 0 0 0 100px #f6f66999}
+.coord{position:absolute;font-size:9px;font-weight:700;opacity:.7;z-index:3;pointer-events:none}
+.coord.file{right:2px;bottom:1px}.coord.rank{left:2px;top:1px}
+.light .coord{color:var(--dark)}.dark .coord{color:var(--light)}
+#arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+.boardnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;max-width:520px;margin-left:auto;margin-right:auto}
+.boardnav button{padding:8px 14px;min-width:44px}.moveinfo{font-weight:700;text-align:center;flex:1;font-size:14px}
+
+.tabs{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}.tab{background:#3d3a36;color:var(--muted);font-size:12px;padding:7px 10px}.tab.active{background:#4a6741;color:#fff}
+.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.metric{background:var(--panel2);border-radius:6px;padding:8px;text-align:center}.metric b{display:block;font-size:16px}.metric small{color:var(--muted);font-size:10px}
+.move-list{max-height:150px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--panel2);border-radius:6px}
+.move{background:#3d3a36;color:var(--text);border:0;padding:4px 7px;font-size:12px;border-radius:4px;cursor:pointer}.move.selected{background:#5d9948;color:#fff}
+.move.g-best{border-left:3px solid #96bc4b}.move.g-exc{border-left:3px solid #96bc4b}.move.g-good{border-left:3px solid #96bc4b}.move.g-inac{border-left:3px solid #f7c631}.move.g-err{border-left:3px solid #ffa759}.move.g-blun{border-left:3px solid #fa412d}
+
+.analysis{margin-top:10px;background:var(--panel2);border-radius:8px;padding:12px}
+.grade{font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.grade.best,.grade.excelente{color:#96bc4b}.grade.bom{color:#96bc4b}.grade.imprecisao{color:#f7c631}.grade.erro{color:#ffa759}.grade.gafe{color:#fa412d}
+.analysis h3{margin:4px 0 8px;font-size:18px}
+.analysis p{margin:6px 0;color:#ddd;line-height:1.4;font-size:13px}
+.bestline{display:flex;align-items:center;gap:8px;background:#1a1a18;border-radius:6px;padding:10px;margin:8px 0}
+.bestline .arrow{color:var(--accent);font-size:18px}.bestline .san{font-weight:800;font-size:16px;color:var(--accent)}
+.progress{height:6px;background:#3d3a36;border-radius:4px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:var(--accent);width:0;transition:width .15s}
+footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
+.hr{border:0;border-top:1px solid #3d3a36;margin:12px 0}
 </style><base href="./">
 </head>
 <body>
-<header><div class="brand">♟ Chess<span>Coach</span></div><div class="tag">BETA · TREINADOR</div></header>
+<header>
+  <div class="brand">♟ Chess<span>Coach</span></div>
+  <div class="tag">BETA</div>
+</header>
 <main>
-<section class="intro"><h1>Entenda cada lance. Evolua de verdade.</h1><p>Importe uma partida PGN, analise com Stockfish e transforme erros em aprendizado.</p></section>
 <div class="layout">
-<section class="panel">
-<h2>1. Importar partida</h2>
-<textarea id="pgn" placeholder='Cole aqui seu PGN&#10;[Event "Rapid"]&#10;1. e4 e5 2. Nf3 Nc6'></textarea>
-<div class="actions"><label class="filelabel secondary">↑ Abrir .pgn<input id="file" type="file" accept=".pgn,.txt"></label><button id="load">Carregar partida</button></div>
-<div class="status" id="loadstatus">Aceita PGN do Chess.com ou Lichess.</div>
-<hr style="border:0;border-top:1px solid #2b3c52;margin:14px 0">
-<h2>2. Configurar treinador</h2>
-<div class="tabs"><button class="tab active" data-mode="both">Professor + Treinador</button><button class="tab" data-mode="teacher">Professor</button><button class="tab" data-mode="coach">Treinador</button></div>
-<label class="muted" for="depth">Profundidade</label>
-<select id="depth" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;background:#0b1726;color:#edf3fb;border:1px solid #344861"><option value="8" selected>Rápida · 8 (celular)</option><option value="10">Média · 10</option><option value="12">Equilibrada · 12</option><option value="15">Profunda · 15</option></select>
-<div class="actions"><button id="analyze" disabled>▶ Analisar partida</button><button class="secondary" id="stop" disabled>Parar</button></div>
-<div class="progress"><div id="bar"></div></div><div class="status" id="enginestatus">Preparando motor…</div>
-<footer>Stockfish Lite no navegador · análise mais rápida no modo 8.</footer>
-</section>
-<section class="panel">
-<h2>3. Tabuleiro e lances</h2>
-<div class="boardwrap"><div class="board" id="board" aria-label="Tabuleiro"></div></div>
-<div class="boardnav"><button class="secondary" id="prev" disabled>← Anterior</button><div class="moveinfo" id="moveinfo">Importe uma partida</div><button class="secondary" id="next" disabled>Próximo →</button></div>
-<h2 style="margin-top:14px">Lances da partida</h2><div class="move-list" id="moves"><span class="muted">Seus lances aparecerão aqui.</span></div>
-<div class="metricrow"><div class="metric"><b id="accuracy">—</b><small>Precisão</small></div><div class="metric"><b id="mistakes">—</b><small>Erros / gafes</small></div><div class="metric"><b id="analyzed">0/0</b><small>Analisados</small></div></div>
-<div class="analysis" id="report"><div class="grade">Seu treinador</div><h3>Pronto para começar?</h3><p>Depois da análise, selecione qualquer lance para ver a avaliação e a melhor alternativa.</p></div>
-</section></div>
-<footer style="margin-top:14px">Classificações são estimativas do motor.</footer>
+  <!-- LEFT: board -->
+  <section>
+    <div class="panel" style="margin-bottom:10px">
+      <div class="board-area">
+        <div class="evalbar" title="Avaliação"><div class="evalfill" id="evalfill" style="height:50%"></div><div class="evaltext" id="evaltext">0.0</div></div>
+        <div class="boardwrap">
+          <div class="board" id="board"></div>
+          <svg id="arrows" viewBox="0 0 8 8" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+      <div class="boardnav">
+        <button class="secondary" id="prev" disabled>←</button>
+        <div class="moveinfo" id="moveinfo">Importe uma partida</div>
+        <button class="secondary" id="next" disabled>→</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Lances</h2>
+      <div class="move-list" id="moves"><span class="muted" style="color:var(--muted)">Carregue um PGN para começar.</span></div>
+      <div class="metricrow">
+        <div class="metric"><b id="accuracy">—</b><small>Precisão</small></div>
+        <div class="metric"><b id="mistakes">—</b><small>Erros</small></div>
+        <div class="metric"><b id="analyzed">0/0</b><small>Analisados</small></div>
+      </div>
+      <div class="analysis" id="report">
+        <div class="grade">Análise</div>
+        <h3>Pronto</h3>
+        <p>Importe a partida, analise e toque em um lance para ver o melhor movimento com a seta no tabuleiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: controls -->
+  <section class="panel">
+    <h2>1. Importar</h2>
+    <textarea id="pgn" placeholder="Cole o PGN aqui…"></textarea>
+    <div class="actions">
+      <label class="filelabel secondary">↑ Arquivo<input id="file" type="file" accept=".pgn,.txt"></label>
+      <button id="load">Carregar</button>
+    </div>
+    <div class="status" id="loadstatus">Chess.com / Lichess PGN</div>
+    <div class="hr"></div>
+    <h2>2. Análise</h2>
+    <div class="tabs">
+      <button class="tab active" data-mode="both">Completo</button>
+      <button class="tab" data-mode="teacher">Professor</button>
+      <button class="tab" data-mode="coach">Treinador</button>
+    </div>
+    <label class="muted" for="depth" style="font-size:12px">Profundidade</label>
+    <select id="depth">
+      <option value="8" selected>Rápida · 8</option>
+      <option value="10">Média · 10</option>
+      <option value="12">Equilibrada · 12</option>
+      <option value="15">Profunda · 15</option>
+    </select>
+    <div class="actions">
+      <button id="analyze" disabled>▶ Analisar</button>
+      <button class="secondary" id="stop" disabled>Parar</button>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="status" id="enginestatus">Preparando motor…</div>
+    <footer>Stockfish Lite no navegador. Setas mostram o melhor lance.</footer>
+  </section>
+</div>
 </main>
 <script type="module">
 import { Chess } from 'chess.js';
@@ -63,78 +142,202 @@ const $=id=>document.getElementById(id);
 let history=[], idx=0, worker=null, mode='both', results=[], stopFlag=false, busy=false, engineReady=false;
 const files='abcdefgh';
 const pieceMap={K:'wk',Q:'wq',R:'wr',B:'wb',N:'wn',P:'wp',k:'bk',q:'bq',r:'br',b:'bb',n:'bn',p:'bp'};
-const pieceUrl=code=>`https://images.chesscomfiles.com/chess-themes/pieces/neo/150/${code}.png`;
+const pieceUrl=c=>`https://images.chesscomfiles.com/chess-themes/pieces/neo/150/${c}.png`;
+
+function sqCenter(sq){ // e.g. 'e4' -> [x,y] in 0..8 viewBox
+  const f=files.indexOf(sq[0]), r=8-parseInt(sq[1],10);
+  return [f+0.5, r+0.5];
+}
+function clearArrows(){
+  $('arrows').innerHTML='';
+  document.querySelectorAll('.hl-from,.hl-to').forEach(el=>el.classList.remove('hl-from','hl-to'));
+}
+function drawArrow(from,to,color='#96bc4b'){
+  clearArrows();
+  if(!from||!to||from.length<2||to.length<2) return;
+  // highlight squares
+  const board=document.getElementById('board');
+  const cells=[...board.children];
+  const fi=files.indexOf(from[0])+(8-parseInt(from[1]))*8;
+  const ti=files.indexOf(to[0])+(8-parseInt(to[1]))*8;
+  if(cells[fi]) cells[fi].classList.add('hl-from');
+  if(cells[ti]) cells[ti].classList.add('hl-to');
+
+  const [x1,y1]=sqCenter(from), [x2,y2]=sqCenter(to);
+  const svg=$('arrows');
+  // marker
+  const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+  const marker=document.createElementNS('http://www.w3.org/2000/svg','marker');
+  marker.setAttribute('id','ah');
+  marker.setAttribute('markerWidth','3'); marker.setAttribute('markerHeight','3');
+  marker.setAttribute('refX','1.5'); marker.setAttribute('refY','1.5');
+  marker.setAttribute('orient','auto');
+  const tip=document.createElementNS('http://www.w3.org/2000/svg','path');
+  tip.setAttribute('d','M0,0 L3,1.5 L0,3 Z'); tip.setAttribute('fill',color);
+  marker.appendChild(tip); defs.appendChild(marker); svg.appendChild(defs);
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  // shorten a bit so arrow head sits on square
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+  const ux=dx/len, uy=dy/len;
+  line.setAttribute('x1', x1+ux*0.25); line.setAttribute('y1', y1+uy*0.25);
+  line.setAttribute('x2', x2-ux*0.35); line.setAttribute('y2', y2-uy*0.35);
+  line.setAttribute('stroke', color); line.setAttribute('stroke-width','0.22');
+  line.setAttribute('stroke-linecap','round');
+  line.setAttribute('marker-end','url(#ah)');
+  line.setAttribute('opacity','0.9');
+  svg.appendChild(line);
+}
+
+function setEval(info){
+  // show from white perspective
+  let cp = 0;
+  if(info){
+    if(info.type==='mate') cp = info.score>0 ? 1000 : -1000;
+    else cp = info.score;
+  }
+  // clamp for bar
+  const clamped = Math.max(-800, Math.min(800, cp));
+  const pct = 50 + (clamped/800)*50;
+  $('evalfill').style.height = pct + '%';
+  let label;
+  if(info?.type==='mate') label = (info.score>0? 'M':'−M') + Math.abs(info.score);
+  else label = (cp/100).toFixed(1);
+  $('evaltext').textContent = label;
+  $('evaltext').style.color = pct>55 ? '#111' : '#fff';
+}
 
 function renderBoard(fen){
- const board=fen.split(' ')[0].split('/').flatMap(row=>{let a=[];for(const c of row){if(/[1-8]/.test(c))a.push(...Array(+c).fill('.'));else a.push(c)}return a});
- const el=$('board');el.innerHTML='';
- board.forEach((p,i)=>{
-  const sq=document.createElement('div');
-  const isLight=((Math.floor(i/8)+i%8)%2)===0;
-  sq.className='square '+(isLight?'light':'dark');
-  if(p!=='.'){const img=document.createElement('img');img.src=pieceUrl(pieceMap[p]);img.alt=p;img.draggable=false;sq.append(img)}
-  if(i%8===0){const c=document.createElement('small');c.className='coord rank';c.textContent=8-Math.floor(i/8);sq.append(c)}
-  if(i>=56){const c=document.createElement('small');c.className='coord file';c.textContent=files[i%8];sq.append(c)}
-  el.append(sq);
- });
+  const board=fen.split(' ')[0].split('/').flatMap(row=>{let a=[];for(const c of row){if(/[1-8]/.test(c))a.push(...Array(+c).fill('.'));else a.push(c)}return a});
+  const el=$('board'); el.innerHTML='';
+  board.forEach((p,i)=>{
+    const sq=document.createElement('div');
+    const isLight=((Math.floor(i/8)+i%8)%2)===0;
+    sq.className='square '+(isLight?'light':'dark');
+    if(p!=='.'){const img=document.createElement('img');img.src=pieceUrl(pieceMap[p]);img.alt=p;img.draggable=false;sq.append(img)}
+    if(i%8===0){const c=document.createElement('small');c.className='coord rank';c.textContent=8-Math.floor(i/8);sq.append(c)}
+    if(i>=56){const c=document.createElement('small');c.className='coord file';c.textContent=files[i%8];sq.append(c)}
+    el.append(sq);
+  });
 }
-function showPosition(){if(!history.length)return;renderBoard(idx===0?history[0].before:history[idx-1].after);$('moveinfo').textContent=idx===0?'Posição inicial':`Lance ${idx} · ${history[idx-1].san}`;$('prev').disabled=idx===0;$('next').disabled=idx===history.length;document.querySelectorAll('.move').forEach((b,i)=>b.classList.toggle('selected',i===idx-1));showReport();}
+
+function gradeClass(g){
+  if(g==='Melhor lance') return 'g-best';
+  if(g==='Excelente') return 'g-exc';
+  if(g==='Bom') return 'g-good';
+  if(g==='Imprecisão') return 'g-inac';
+  if(g==='Erro') return 'g-err';
+  return 'g-blun';
+}
+function gradeCss(g){
+  if(g==='Melhor lance'||g==='Excelente') return 'best';
+  if(g==='Bom') return 'bom';
+  if(g==='Imprecisão') return 'imprecisao';
+  if(g==='Erro') return 'erro';
+  return 'gafe';
+}
+
+function showPosition(){
+  if(!history.length) return;
+  const fen = idx===0 ? history[0].before : history[idx-1].after;
+  renderBoard(fen);
+  $('moveinfo').textContent = idx===0 ? 'Posição inicial' : `Lance ${idx} · ${history[idx-1].san}`;
+  $('prev').disabled = idx===0; $('next').disabled = idx===history.length;
+  document.querySelectorAll('.move').forEach((b,i)=>b.classList.toggle('selected', i===idx-1));
+  showReport();
+}
+
 function showReport(){
- const r=results[idx-1];if(!r){$('report').innerHTML='<div class="grade">Seu treinador</div><h3>'+(idx===0?'Posição inicial':'Lance ainda não analisado')+'</h3><p>Execute a análise para receber explicações.</p>';return}
- $('report').innerHTML=`<div class="grade">${r.grade}</div><h3>${history[idx-1].san}${r.loss!=null?' · '+(r.loss/100).toFixed(2)+' peões':''}</h3><p>${explain(r)}</p><p><b>Melhor:</b> <span class="variation">${r.bestSan||r.bestmove||'—'}</span></p><p><b>Avaliação:</b> ${r.evalText||'—'}</p>${mode!=='teacher'?`<p><b>Treino:</b> ${trainingTip(r)}</p>`:''}`;
+  clearArrows();
+  const r = results[idx-1];
+  if(!r){
+    setEval(null);
+    $('report').innerHTML = `<div class="grade">Análise</div><h3>${idx===0?'Posição inicial':'Lance não analisado'}</h3><p>Rode a análise para ver o melhor lance e a seta no tabuleiro.</p>`;
+    return;
+  }
+  // arrow for best move
+  const uci = r.bestmove || '';
+  if(uci.length>=4){
+    const from = uci.slice(0,2), to = uci.slice(2,4);
+    const color = r.loss<=30 ? '#96bc4b' : r.loss<=120 ? '#f7c631' : '#fa412d';
+    // draw on the position BEFORE the played move
+    const fenBefore = history[idx-1].before;
+    renderBoard(fenBefore);
+    drawArrow(from, to, color);
+    // keep move label
+    $('moveinfo').textContent = `Lance ${idx} · ${history[idx-1].san}`;
+  }
+  // eval from post? show pre best eval
+  setEval(r.info || null);
+
+  const gc = gradeCss(r.grade);
+  $('report').innerHTML = `
+    <div class="grade ${gc}">${r.grade}</div>
+    <h3>${history[idx-1].san}${r.loss!=null?' · '+(r.loss/100).toFixed(2)+' peões':''}</h3>
+    <div class="bestline"><span class="arrow">➜</span><span class="san">${r.bestSan||r.bestmove||'—'}</span><span style="color:var(--muted);font-size:12px">melhor lance</span></div>
+    <p>${explain(r)}</p>
+    <p style="color:var(--muted);font-size:12px">Avaliação: ${r.evalText||'—'}</p>
+    ${mode!=='teacher'?`<p><b>Treino:</b> ${trainingTip(r)}</p>`:''}`;
 }
+
 function explain(r){
- if(mode==='coach')return r.loss>120?'Lance que mudou bastante a avaliação. Revise ameaças.':r.loss>50?'Havia opção mais forte.':'Lance consistente.';
- if(r.grade==='Gafe'||r.grade==='Erro')return `Resposta bem mais forte (~${(r.loss/100).toFixed(1)} peões). Confira xeques e capturas.`;
- if(r.grade==='Imprecisão')return 'Cedeu parte da vantagem.';
- if(r.grade==='Melhor lance'||r.grade==='Excelente')return 'Ótimo lance!';
- return 'Lance razoável.';
+  if(mode==='coach') return r.loss>120?'Lance que mudou bastante a avaliação. Revise ameaças.':r.loss>50?'Havia opção mais forte — veja a seta.':'Lance consistente.';
+  if(r.grade==='Gafe'||r.grade==='Erro') return `O motor prefere <b>${r.bestSan||r.bestmove}</b> (~${(r.loss/100).toFixed(1)} peões melhores). Confira a seta verde/amarela no tabuleiro.`;
+  if(r.grade==='Imprecisão') return `Boa ideia, mas <b>${r.bestSan||r.bestmove}</b> mantinha mais vantagem.`;
+  if(r.grade==='Melhor lance'||r.grade==='Excelente') return 'Você encontrou o melhor (ou quase). Continue assim!';
+  return 'Lance razoável. Compare com a seta do motor.';
 }
-function trainingTip(r){return r.loss>100?'Faça 5 exercícios de tática.':r.loss>40?'Treine cálculo de 2–3 lances.':'Estude planos da abertura.';}
+function trainingTip(r){return r.loss>100?'Faça 5 táticas nesta estrutura.':r.loss>40?'Calcule 2–3 lances antes de jogar.':'Revise planos da abertura.';}
 function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));showReport()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)$('pgn').value=await f.text()};
-$('load').onclick=()=>{try{const g=new Chess();g.loadPgn($('pgn').value.trim());const hist=g.history({verbose:true});if(!hist.length)throw Error('Não encontrei lances no PGN.');history=hist;idx=0;results=[];$('loadstatus').textContent=`Partida carregada: ${hist.length} meios-lances.`;$('analyze').disabled=false;$('moves').innerHTML='';hist.forEach((m,i)=>{const b=document.createElement('button');b.className='move';b.textContent=(m.color==='w'?`${Math.ceil((i+1)/2)}. `:'')+m.san;b.onclick=()=>{idx=i+1;showPosition()};$('moves').append(b)});showPosition();$('accuracy').textContent='—';$('mistakes').textContent='—';$('analyzed').textContent=`0/${hist.length}`;}catch(e){$('loadstatus').textContent='Erro: '+e.message}};
-$('prev').onclick=()=>{idx=Math.max(0,idx-1);showPosition()};$('next').onclick=()=>{idx=Math.min(history.length,idx+1);showPosition()};
+
+$('load').onclick=()=>{
+  try{
+    const g=new Chess(); g.loadPgn($('pgn').value.trim());
+    const hist=g.history({verbose:true});
+    if(!hist.length) throw Error('Nenhum lance no PGN.');
+    history=hist; idx=0; results=[];
+    $('loadstatus').textContent=`${hist.length} meios-lances carregados.`;
+    $('analyze').disabled=false;
+    $('moves').innerHTML='';
+    hist.forEach((m,i)=>{
+      const b=document.createElement('button');
+      b.className='move';
+      b.textContent=(m.color==='w'?`${Math.ceil((i+1)/2)}. `:'')+m.san;
+      b.onclick=()=>{idx=i+1;showPosition()};
+      $('moves').append(b);
+    });
+    showPosition();
+    $('accuracy').textContent='—';$('mistakes').textContent='—';$('analyzed').textContent=`0/${hist.length}`;
+  }catch(e){$('loadstatus').textContent='Erro: '+e.message}
+};
+$('prev').onclick=()=>{idx=Math.max(0,idx-1);showPosition()};
+$('next').onclick=()=>{idx=Math.min(history.length,idx+1);showPosition()};
 
 function engineUrl(){
-  // Always resolve against the page URL (site root), never against the /assets JS bundle
-  const root = window.location.href.replace(/[#?].*$/,'').replace(/\/[^\/]*$/, '/');
+  const root = window.location.href.replace(/[#?].*$/,'').replace(/\/[^\/]*$/,'/');
   return root + 'vendor/stockfish-19-lite-single.js';
 }
-
 function getWorker(){
   if(worker && engineReady) return Promise.resolve(worker);
   return new Promise((resolve,reject)=>{
     try{
-      const url = engineUrl();
-      $('enginestatus').textContent = 'Carregando motor…';
-      worker = new Worker(url);
+      const url=engineUrl();
+      $('enginestatus').textContent='Carregando motor…';
+      worker=new Worker(url);
       let ready=false;
-      const timer=setTimeout(()=>{
-        reject(Error('Timeout ao iniciar Stockfish. Atualize a página e tente de novo.'));
-      },20000);
-      worker.onmessage = e =>{
-        const s = String(e.data);
-        if(s === 'uciok' && !ready) worker.postMessage('isready');
-        if(s === 'readyok' && !ready){
-          ready = true; engineReady = true; clearTimeout(timer);
-          $('enginestatus').textContent = 'Motor pronto.';
-          resolve(worker);
-        }
+      const timer=setTimeout(()=>reject(Error('Timeout ao iniciar Stockfish.')),20000);
+      worker.onmessage=e=>{
+        const s=String(e.data);
+        if(s==='uciok'&&!ready) worker.postMessage('isready');
+        if(s==='readyok'&&!ready){ready=true;engineReady=true;clearTimeout(timer);$('enginestatus').textContent='Motor pronto.';resolve(worker)}
       };
-      worker.onerror = err =>{
-        console.error('Worker error', err);
-        clearTimeout(timer);
-        reject(Error('Falha ao carregar Stockfish (worker).'));
-      };
+      worker.onerror=()=>{clearTimeout(timer);reject(Error('Falha ao carregar Stockfish.'))};
       worker.postMessage('uci');
-    }catch(e){ reject(e); }
+    }catch(e){reject(e)}
   });
 }
-
-// Preload engine in background
-getWorker().catch(e=>{$('enginestatus').textContent='Motor: '+e.message;});
+getWorker().catch(e=>$('enginestatus').textContent='Motor: '+e.message);
 
 function search(fen,depth){
   return new Promise((resolve,reject)=>{
@@ -145,18 +348,19 @@ function search(fen,depth){
       if(m) last={depth:+m[1],type:m[2],score:+m[3]};
       if(s.startsWith('bestmove')){
         worker.removeEventListener('message',handler);
-        resolve({bestmove:s.split(/\s+/)[1],info:last});
+        resolve({bestmove:s.split(/\s+/)[1], info:last});
       }
     };
     worker.addEventListener('message',handler);
     worker.postMessage('position fen '+fen);
     worker.postMessage('go depth '+depth);
-    if(stopFlag){ worker.postMessage('stop'); reject(Error('Análise interrompida')); }
+    if(stopFlag){worker.postMessage('stop');reject(Error('Análise interrompida'))}
   });
 }
 function scoreWhite(info){if(!info)return 0;if(info.type==='mate')return info.score>0?10000:-10000;return info.score}
 function sanFor(fen,uci){try{return new Chess(fen).move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'})?.san||uci}catch{return uci}}
 function classify(loss){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Excelente';if(loss<=60)return 'Bom';if(loss<=120)return 'Imprecisão';if(loss<=250)return 'Erro';return 'Gafe'}
+
 $('stop').onclick=()=>{stopFlag=true;if(worker)worker.postMessage('stop')};
 $('analyze').onclick=async()=>{
   if(!history.length||busy)return;
@@ -172,10 +376,13 @@ $('analyze').onclick=async()=>{
       const post=await search(m.after,depth);
       const bestForMover=scoreWhite(pre.info);
       const playedForMover=-scoreWhite(post.info);
-      const loss=Math.max(0,bestForMover-playedForMover);
-      const bestSan=sanFor(m.before,pre.bestmove);
-      const evalText=pre.info?.type==='mate'?`mate em ${pre.info.score}`:`${(scoreWhite(pre.info)/100).toFixed(2)} (brancas)`;
-      results.push({loss,bestmove:pre.bestmove,bestSan,grade:classify(loss),evalText});
+      const loss=Math.max(0, bestForMover-playedForMover);
+      const bestSan=sanFor(m.before, pre.bestmove);
+      const evalText=pre.info?.type==='mate'?`mate em ${pre.info.score}`:`${(scoreWhite(pre.info)/100).toFixed(2)}`;
+      results.push({loss,bestmove:pre.bestmove,bestSan,grade:classify(loss),evalText,info:pre.info});
+      // color move buttons
+      const btn=$('moves').children[i];
+      if(btn){ btn.className='move '+gradeClass(classify(loss)); }
       const done=i+1;
       $('bar').style.width=(done/history.length*100)+'%';
       $('analyzed').textContent=`${done}/${history.length}`;
@@ -187,14 +394,12 @@ $('analyze').onclick=async()=>{
     const avg=n?results.reduce((a,x)=>a+x.loss,0)/n:0;
     $('mistakes').textContent=bad;
     $('accuracy').textContent=n?Math.max(0,Math.round(100-avg/8))+'%':'—';
-    $('enginestatus').textContent=stopFlag?'Análise interrompida.':`Concluído: ${n} lances.`;
+    $('enginestatus').textContent=stopFlag?'Interrompida.':`Concluído · ${n} lances`;
     if(n) showPosition();
-  }catch(e){
-    console.error(e);
-    $('enginestatus').textContent=e.message||'Falha na análise.';
-  }finally{
-    busy=false;$('analyze').disabled=false;$('stop').disabled=true;
-  }
+  }catch(e){console.error(e);$('enginestatus').textContent=e.message||'Falha';}
+  finally{busy=false;$('analyze').disabled=false;$('stop').disabled=true}
 };
+
 renderBoard('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+setEval(null);
 </script></body></html>
