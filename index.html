@@ -22,55 +22,46 @@ h2{font-size:12px;margin:0 0 8px;color:var(--muted);font-weight:700;text-transfo
 textarea{width:100%;min-height:88px;background:var(--panel2);color:var(--text);border:1px solid #3d3a36;border-radius:6px;padding:10px;resize:vertical;font:12.5px ui-monospace,Menlo,monospace}
 button,.filelabel{border:0;border-radius:6px;background:var(--accent);color:#14210a;padding:10px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 button.secondary,.filelabel.secondary{background:#3d3a36;color:var(--text)}
+button.ghost{background:transparent;border:1px solid #5a564f;color:var(--text)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.filelabel input{display:none}
 .status{font-size:12px;color:var(--muted);margin-top:8px;min-height:16px}
 select{width:100%;margin-top:4px;padding:10px;border-radius:6px;background:var(--panel2);color:var(--text);border:1px solid #3d3a36}
 
-/* ===== BOARD: perfect squares ===== */
+/* Coach on top */
+.coach-top{background:#1a1916;border:1px solid #3d3a36;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.coach-card{display:flex;gap:12px;align-items:flex-start}
+.coach-badge{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#3d3a36;display:flex;align-items:center;justify-content:center;font-size:20px}
+.coach-body{flex:1;min-width:0}
+.grade{font-size:12px;font-weight:800;letter-spacing:.3px}
+.grade.best,.grade.excelente,.grade.bom{color:#96bc4b}
+.grade.imprecisao{color:#f7c631}.grade.erro{color:#ffa759}.grade.gafe{color:#fa412d}
+.coach-top h3{margin:2px 0 6px;font-size:16px}
+.coach-top p{margin:4px 0;color:#ddd;line-height:1.4;font-size:13.5px}
+.bestline{display:inline-flex;align-items:center;gap:8px;background:#12110f;border-radius:8px;padding:8px 12px;margin:6px 0}
+.bestline .san{font-weight:800;font-size:16px;color:var(--gold)}
+.bestline .lbl{color:var(--muted);font-size:12px}
+.try-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.try-row button{flex:1;min-width:120px}
+.practice-banner{background:#2a2418;border:1px solid #6b5a2a;color:#f7c631;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:8px;text-align:center}
+.practice-banner.ok{background:#1a2a18;border-color:#3d6b2a;color:#96bc4b}
+.practice-banner.bad{background:#2a1818;border-color:#6b2a2a;color:#ffa759}
+
 .board-shell{width:min(100%,520px);margin:0 auto}
-.board-area{
-  display:grid;
-  grid-template-columns:14px 1fr;
-  gap:5px;
-  width:100%;
-  align-items:stretch;
-}
+.board-area{display:grid;grid-template-columns:14px 1fr;gap:5px;width:100%}
 .evalbar{background:#4a4742;border-radius:3px;position:relative;overflow:hidden;min-height:0}
 .evalfill{position:absolute;left:0;right:0;bottom:0;background:#fff;transition:height .25s}
 .evaltext{position:absolute;left:0;right:0;top:3px;font-size:9px;font-weight:800;text-align:center;z-index:2;pointer-events:none;color:#111}
-.boardwrap{
-  width:100%;
-  aspect-ratio:1/1;
-  position:relative;
-  border-radius:3px;
-  overflow:hidden;
-}
-.board{
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  grid-template-rows:repeat(8,minmax(0,1fr));
-  width:100%;
-  height:100%;
-}
-.square{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-width:0;
-  min-height:0;
-  user-select:none;
-}
+.boardwrap{width:100%;aspect-ratio:1/1;position:relative;border-radius:3px;overflow:hidden;touch-action:manipulation}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;height:100%}
+.square{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;user-select:none;cursor:pointer}
 .light{background:var(--light)}.dark{background:var(--dark)}
-.square img{
-  width:86%;height:86%;
-  object-fit:contain;
-  pointer-events:none;
-  position:relative;z-index:2;
-}
-.hl-from{box-shadow:inset 0 0 0 999px rgba(246,246,105,.35)}
+.square img{width:86%;height:86%;object-fit:contain;pointer-events:none;position:relative;z-index:2}
+.hl-from{box-shadow:inset 0 0 0 999px rgba(246,246,105,.4)}
 .hl-to{box-shadow:inset 0 0 0 999px rgba(246,246,105,.55)}
+.hl-legal{box-shadow:inset 0 0 0 999px rgba(0,0,0,.12)}
+.hl-legal::after{content:'';position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.25);z-index:1}
+.hl-legal.has-piece::after{width:88%;height:88%;border-radius:50%;border:3px solid rgba(0,0,0,.28);background:transparent;box-sizing:border-box}
 .coord{position:absolute;font-size:9px;font-weight:700;opacity:.65;z-index:3;pointer-events:none}
 .coord.file{right:2px;bottom:1px}.coord.rank{left:2px;top:1px}
 .light .coord{color:var(--dark)}.dark .coord{color:var(--light)}
@@ -91,24 +82,6 @@ select{width:100%;margin-top:4px;padding:10px;border-radius:6px;background:var(-
 .move.g-inac{border-left:3px solid #f7c631}
 .move.g-err{border-left:3px solid #ffa759}
 .move.g-blun{border-left:3px solid #fa412d}
-
-.analysis{margin-top:10px;background:var(--panel2);border-radius:10px;padding:14px}
-.coach-card{display:flex;gap:10px;align-items:flex-start}
-.coach-badge{flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#3d3a36;display:flex;align-items:center;justify-content:center;font-size:18px}
-.coach-body{flex:1;min-width:0}
-.grade{font-size:12px;font-weight:800;letter-spacing:.3px}
-.grade.best,.grade.excelente,.grade.bom{color:#96bc4b}
-.grade.imprecisao{color:#f7c631}.grade.erro{color:#ffa759}.grade.gafe{color:#fa412d}
-.analysis h3{margin:2px 0 8px;font-size:17px}
-.analysis p{margin:6px 0;color:#ddd;line-height:1.45;font-size:13.5px}
-.bestline{
-  display:flex;align-items:center;gap:10px;
-  background:#161513;border:1px solid #3d3a36;border-radius:8px;
-  padding:10px 12px;margin:10px 0;
-}
-.bestline .star{color:var(--gold);font-size:18px}
-.bestline .san{font-weight:800;font-size:17px;color:var(--gold)}
-.bestline .lbl{color:var(--muted);font-size:12px;margin-left:auto}
 .progress{height:6px;background:#3d3a36;border-radius:4px;overflow:hidden;margin-top:8px}
 .progress>div{height:100%;background:var(--accent);width:0;transition:width .15s}
 footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
@@ -123,7 +96,20 @@ footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
 <main>
 <div class="layout">
 <section>
+  <!-- COACH ON TOP -->
+  <div class="coach-top" id="report">
+    <div class="coach-card">
+      <div class="coach-badge">♟</div>
+      <div class="coach-body">
+        <div class="grade">Treinador</div>
+        <h3>Pronto</h3>
+        <p>Importe a partida, analise e toque em um lance. Em erros, use <b>Tentar de novo</b> para achar o melhor lance no tabuleiro.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="panel" style="margin-bottom:10px">
+    <div id="practiceBanner" class="practice-banner" style="display:none"></div>
     <div class="board-shell">
       <div class="board-area">
         <div class="evalbar"><div class="evalfill" id="evalfill" style="height:50%"></div><div class="evaltext" id="evaltext">0.0</div></div>
@@ -147,16 +133,6 @@ footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
       <div class="metric"><b id="accuracy">—</b><small>Precisão</small></div>
       <div class="metric"><b id="mistakes">—</b><small>Erros</small></div>
       <div class="metric"><b id="analyzed">0/0</b><small>Analisados</small></div>
-    </div>
-    <div class="analysis" id="report">
-      <div class="coach-card">
-        <div class="coach-badge">♟</div>
-        <div class="coach-body">
-          <div class="grade">Análise</div>
-          <h3>Pronto</h3>
-          <p>Importe a partida, analise e toque em um lance. A seta mostra o melhor movimento e o texto explica o plano.</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -189,7 +165,7 @@ footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
   </div>
   <div class="progress"><div id="bar"></div></div>
   <div class="status" id="enginestatus">Preparando motor…</div>
-  <footer>Stockfish Lite · setas no estilo Chess.com</footer>
+  <footer>Toque no tabuleiro para jogar o melhor lance · Tentar de novo nos erros</footer>
 </section>
 </div>
 </main>
@@ -197,21 +173,21 @@ footer{color:#8a847c;font-size:11px;margin-top:10px;line-height:1.4}
 import { Chess } from 'chess.js';
 const $=id=>document.getElementById(id);
 let history=[], idx=0, worker=null, mode='both', results=[], stopFlag=false, busy=false, engineReady=false;
+let practice=false, practiceChess=null, selectedSq=null, legalTargets=[];
 const files='abcdefgh';
 const pieceMap={K:'wk',Q:'wq',R:'wr',B:'wb',N:'wn',P:'wp',k:'bk',q:'bq',r:'br',b:'bb',n:'bn',p:'bp'};
 const pieceUrl=c=>`https://images.chesscomfiles.com/chess-themes/pieces/neo/150/${c}.png`;
 
-function sqXY(sq){
-  return [files.indexOf(sq[0])+0.5, 8-parseInt(sq[1],10)+0.5];
-}
+function sqXY(sq){return [files.indexOf(sq[0])+0.5, 8-parseInt(sq[1],10)+0.5]}
+function idxToSq(i){return files[i%8]+(8-Math.floor(i/8))}
 function clearArrows(){
   $('arrows').innerHTML='';
-  document.querySelectorAll('.hl-from,.hl-to').forEach(el=>el.classList.remove('hl-from','hl-to'));
+  document.querySelectorAll('.hl-from,.hl-to,.hl-legal').forEach(el=>{
+    el.classList.remove('hl-from','hl-to','hl-legal','has-piece');
+  });
 }
 
-/** Chess.com-style arrow: thick gold, optional L-bend for knight moves */
 function drawArrow(from,to,color='#e8a838'){
-  clearArrows();
   if(!from||!to||from.length<2||to.length<2) return;
   const board=$('board');
   const cells=[...board.children];
@@ -220,55 +196,43 @@ function drawArrow(from,to,color='#e8a838'){
   if(cells[fi]) cells[fi].classList.add('hl-from');
   if(cells[ti]) cells[ti].classList.add('hl-to');
 
-  const [x1,y1]=sqXY(from), [x2,y2]=sqXY(to);
+  const [x1,y1]=sqXY(from),[x2,y2]=sqXY(to);
   const df=Math.abs(files.indexOf(to[0])-files.indexOf(from[0]));
   const dr=Math.abs(parseInt(to[1])-parseInt(from[1]));
   const isKnight=(df===1&&dr===2)||(df===2&&dr===1);
 
-  const svg=$('arrows');
-  const ns='http://www.w3.org/2000/svg';
+  const svg=$('arrows'), ns='http://www.w3.org/2000/svg';
   const defs=document.createElementNS(ns,'defs');
   const marker=document.createElementNS(ns,'marker');
   marker.setAttribute('id','ah');
   marker.setAttribute('viewBox','0 0 10 10');
-  marker.setAttribute('refX','8'); marker.setAttribute('refY','5');
-  marker.setAttribute('markerWidth','4'); marker.setAttribute('markerHeight','4');
+  marker.setAttribute('refX','7'); marker.setAttribute('refY','5');
+  marker.setAttribute('markerWidth','3.2'); marker.setAttribute('markerHeight','3.2');
   marker.setAttribute('orient','auto-start-reverse');
   const tip=document.createElementNS(ns,'path');
-  tip.setAttribute('d','M0,0 L10,5 L0,10 z');
+  tip.setAttribute('d','M0,1.5 L9,5 L0,8.5 z');
   tip.setAttribute('fill',color);
   marker.appendChild(tip); defs.appendChild(marker); svg.appendChild(defs);
 
   const path=document.createElementNS(ns,'path');
   let d;
   if(isKnight){
-    // L-shaped path like Chess.com
-    const midX = df===1 ? x2 : x1;
-    const midY = df===1 ? y1 : y2;
+    const midX=df===1?x2:x1, midY=df===1?y1:y2;
     d=`M ${x1} ${y1} L ${midX} ${midY} L ${x2} ${y2}`;
   } else {
     const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
     const ux=dx/len, uy=dy/len;
-    d=`M ${x1+ux*0.28} ${y1+uy*0.28} L ${x2-ux*0.38} ${y2-uy*0.38}`;
+    d=`M ${x1+ux*0.32} ${y1+uy*0.32} L ${x2-ux*0.42} ${y2-uy*0.42}`;
   }
   path.setAttribute('d',d);
   path.setAttribute('fill','none');
   path.setAttribute('stroke',color);
-  path.setAttribute('stroke-width','0.28');
+  path.setAttribute('stroke-width','0.16');
   path.setAttribute('stroke-linecap','round');
   path.setAttribute('stroke-linejoin','round');
   path.setAttribute('marker-end','url(#ah)');
-  path.setAttribute('opacity','0.95');
+  path.setAttribute('opacity','0.92');
   svg.appendChild(path);
-
-  // star on destination (best move marker)
-  const star=document.createElementNS(ns,'text');
-  star.setAttribute('x', x2); star.setAttribute('y', y2+0.12);
-  star.setAttribute('text-anchor','middle');
-  star.setAttribute('font-size','0.55');
-  star.setAttribute('fill',color);
-  star.textContent='★';
-  svg.appendChild(star);
 }
 
 function setEval(info){
@@ -283,7 +247,7 @@ function setEval(info){
   $('evaltext').style.color=pct>52?'#111':'#fff';
 }
 
-function renderBoard(fen){
+function renderBoard(fen, interactive=false){
   const rows=fen.split(' ')[0].split('/');
   const board=rows.flatMap(row=>{let a=[];for(const c of row){if(/[1-8]/.test(c))a.push(...Array(+c).fill('.'));else a.push(c)}return a});
   const el=$('board'); el.innerHTML='';
@@ -291,9 +255,11 @@ function renderBoard(fen){
     const sq=document.createElement('div');
     const isLight=((Math.floor(i/8)+i%8)%2)===0;
     sq.className='square '+(isLight?'light':'dark');
+    sq.dataset.sq=idxToSq(i);
     if(p!=='.'){const img=document.createElement('img');img.src=pieceUrl(pieceMap[p]);img.alt=p;img.draggable=false;sq.append(img)}
     if(i%8===0){const c=document.createElement('small');c.className='coord rank';c.textContent=8-Math.floor(i/8);sq.append(c)}
     if(i>=56){const c=document.createElement('small');c.className='coord file';c.textContent=files[i%8];sq.append(c)}
+    if(interactive) sq.onclick=()=>onSquareClick(sq.dataset.sq);
     el.append(sq);
   });
 }
@@ -307,10 +273,106 @@ function gradeCss(g){
   if(g==='Imprecisão')return 'imprecisao';if(g==='Erro')return 'erro';return 'gafe';
 }
 
+function exitPractice(){
+  practice=false; practiceChess=null; selectedSq=null; legalTargets=[];
+  $('practiceBanner').style.display='none';
+  showPosition();
+}
+
+function startPractice(){
+  const r=results[idx-1];
+  if(!r||!history[idx-1]) return;
+  practice=true;
+  practiceChess=new Chess(history[idx-1].before);
+  selectedSq=null; legalTargets=[];
+  clearArrows();
+  renderBoard(practiceChess.fen(), true);
+  const ban=$('practiceBanner');
+  ban.style.display='block';
+  ban.className='practice-banner';
+  ban.textContent='Tente o melhor lance no tabuleiro · toque na peça e depois no destino';
+  $('moveinfo').textContent='Modo treino · ache o melhor lance';
+}
+
+function onSquareClick(sq){
+  if(!practice||!practiceChess) return;
+  const turn=practiceChess.turn();
+  const piece=practiceChess.get(sq);
+
+  // second click: try move
+  if(selectedSq){
+    if(sq===selectedSq){ selectedSq=null; legalTargets=[]; highlightLegal([]); return; }
+    if(legalTargets.includes(sq)){
+      const move=practiceChess.move({from:selectedSq,to:sq,promotion:'q'});
+      if(!move){ selectedSq=null; legalTargets=[]; highlightLegal([]); return; }
+      const played=move.from+move.to+(move.promotion||'');
+      const best=(results[idx-1].bestmove||'').slice(0,4);
+      const played4=played.slice(0,4);
+      renderBoard(practiceChess.fen(), true);
+      const ban=$('practiceBanner');
+      ban.style.display='block';
+      if(played4===best){
+        ban.className='practice-banner ok';
+        ban.textContent='✓ Correto! '+ (results[idx-1].bestSan||best) +' era o melhor.';
+        drawArrow(move.from, move.to, '#96bc4b');
+        setTimeout(()=>exitPractice(), 1200);
+      } else {
+        ban.className='practice-banner bad';
+        ban.textContent='Não é o melhor. Tente de novo.';
+        // reset position for another try
+        setTimeout(()=>{
+          practiceChess=new Chess(history[idx-1].before);
+          selectedSq=null; legalTargets=[];
+          clearArrows();
+          renderBoard(practiceChess.fen(), true);
+          ban.className='practice-banner';
+          ban.textContent='Tente outra vez · peça → destino';
+        }, 900);
+      }
+      selectedSq=null; legalTargets=[];
+      return;
+    }
+    // clicked another own piece
+    if(piece && piece.color===turn){
+      selectedSq=sq;
+      legalTargets=practiceChess.moves({square:sq, verbose:true}).map(m=>m.to);
+      highlightLegal(legalTargets, sq);
+      return;
+    }
+    selectedSq=null; legalTargets=[]; highlightLegal([]);
+    return;
+  }
+
+  // first click: select own piece
+  if(piece && piece.color===turn){
+    selectedSq=sq;
+    legalTargets=practiceChess.moves({square:sq, verbose:true}).map(m=>m.to);
+    highlightLegal(legalTargets, sq);
+  }
+}
+
+function highlightLegal(targets, from=null){
+  document.querySelectorAll('.hl-from,.hl-legal').forEach(el=>el.classList.remove('hl-from','hl-legal','has-piece'));
+  const cells=[...$('board').children];
+  if(from){
+    const fi=files.indexOf(from[0])+(8-parseInt(from[1]))*8;
+    if(cells[fi]) cells[fi].classList.add('hl-from');
+  }
+  targets.forEach(t=>{
+    const ti=files.indexOf(t[0])+(8-parseInt(t[1]))*8;
+    if(cells[ti]){
+      cells[ti].classList.add('hl-legal');
+      if(cells[ti].querySelector('img')) cells[ti].classList.add('has-piece');
+    }
+  });
+}
+
 function showPosition(){
-  if(!history.length)return;
+  if(!history.length) return;
+  if(practice) exitPractice();
   const fen=idx===0?history[0].before:history[idx-1].after;
-  renderBoard(fen);
+  clearArrows();
+  renderBoard(fen, false);
   $('moveinfo').textContent=idx===0?'Posição inicial':`Lance ${idx} · ${history[idx-1].san}`;
   $('prev').disabled=idx===0;$('next').disabled=idx===history.length;
   document.querySelectorAll('.move').forEach((b,i)=>b.classList.toggle('selected',i===idx-1));
@@ -322,58 +384,61 @@ function showReport(){
   const r=results[idx-1];
   if(!r){
     setEval(null);
-    $('report').innerHTML=`<div class="coach-card"><div class="coach-badge">♟</div><div class="coach-body"><div class="grade">Análise</div><h3>${idx===0?'Posição inicial':'Lance não analisado'}</h3><p>Rode a análise e toque em um lance para ver a seta e o plano.</p></div></div>`;
+    $('report').innerHTML=`<div class="coach-card"><div class="coach-badge">♟</div><div class="coach-body"><div class="grade">Treinador</div><h3>${idx===0?'Posição inicial':'Lance não analisado'}</h3><p>Rode a análise e toque em um lance.</p></div></div>`;
     return;
   }
   const uci=r.bestmove||'';
   if(uci.length>=4){
     const from=uci.slice(0,2), to=uci.slice(2,4);
     const color=r.loss<=30?'#96bc4b':r.loss<=120?'#e8a838':'#fa412d';
-    renderBoard(history[idx-1].before);
+    renderBoard(history[idx-1].before, false);
     drawArrow(from,to,color);
     $('moveinfo').textContent=`Lance ${idx} · ${history[idx-1].san}`;
   }
   setEval(r.info||null);
   const gc=gradeCss(r.grade);
   const best=r.bestSan||r.bestmove||'—';
+  const isBad=r.loss>60;
   $('report').innerHTML=`
     <div class="coach-card">
       <div class="coach-badge">${r.loss<=30?'★':'♟'}</div>
       <div class="coach-body">
         <div class="grade ${gc}">${r.grade}</div>
         <h3>${history[idx-1].san}${r.loss!=null?' · '+(r.loss/100).toFixed(2)+' peões':''}</h3>
-        <div class="bestline">
-          <span class="star">★</span>
-          <span class="san">${best}</span>
-          <span class="lbl">é o melhor</span>
-        </div>
+        <div class="bestline"><span class="san">${best}</span><span class="lbl">é o melhor</span></div>
         <p>${explain(r,best)}</p>
-        ${mode!=='teacher'?`<p style="color:var(--muted)"><b>Treino:</b> ${trainingTip(r)}</p>`:''}
+        ${isBad?`<div class="try-row">
+          <button id="btnTry">Tentar de novo</button>
+          <button class="secondary" id="btnShow">Mostrar solução</button>
+        </div>`:''}
       </div>
     </div>`;
+  if(isBad){
+    $('btnTry')?.addEventListener('click', startPractice);
+    $('btnShow')?.addEventListener('click', ()=>{
+      if(uci.length>=4){
+        clearArrows();
+        renderBoard(history[idx-1].before, false);
+        drawArrow(uci.slice(0,2), uci.slice(2,4), '#96bc4b');
+        const ban=$('practiceBanner');
+        ban.style.display='block'; ban.className='practice-banner ok';
+        ban.textContent='Solução: '+best;
+      }
+    });
+  }
 }
 
 function explain(r,best){
   const san=history[idx-1]?.san||'';
-  if(r.grade==='Melhor lance'||r.grade==='Excelente'){
-    return `${best} ativa suas peças e mantém a pressão. Bom plano — continue calculando ameaças do adversário.`;
-  }
-  if(r.grade==='Bom'){
-    return `Lance sólido. Ainda assim, ${best} era um pouco mais preciso e mantinha melhor a coordenação.`;
-  }
-  if(r.grade==='Imprecisão'){
-    return `Você jogou ${san}, mas ${best} era mais forte: desenvolve melhor e controla casas importantes no centro.`;
-  }
-  if(r.grade==='Erro'){
-    return `${san} cede vantagem. O plano certo era ${best} — olhe a seta: ela mostra como melhorar a posição das peças.`;
-  }
-  // Gafe
-  return `${san} é uma gafe. ${best} era essencial (veja a seta). Antes de jogar, confira xeques, capturas e ameaças.`;
-}
-function trainingTip(r){
-  if(r.loss>100) return 'Faça 5 exercícios de tática nesta estrutura.';
-  if(r.loss>40) return 'Antes de cada lance, calcule 2–3 movimentos à frente.';
-  return 'Revise os planos típicos desta abertura.';
+  if(r.grade==='Melhor lance'||r.grade==='Excelente')
+    return `${best} ativa suas peças e mantém a pressão. Bom plano.`;
+  if(r.grade==='Bom')
+    return `Lance sólido. Ainda assim, ${best} era um pouco mais preciso.`;
+  if(r.grade==='Imprecisão')
+    return `Você jogou ${san}, mas ${best} era mais forte — melhor desenvolvimento e controle do centro.`;
+  if(r.grade==='Erro')
+    return `${san} cede vantagem. O plano certo era ${best}. Use “Tentar de novo” para achar sozinho.`;
+  return `${san} é uma gafe. ${best} era essencial. Toque em “Tentar de novo” e descubra no tabuleiro.`;
 }
 
 function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));showReport()}
@@ -385,7 +450,7 @@ $('load').onclick=()=>{
     const g=new Chess();g.loadPgn($('pgn').value.trim());
     const hist=g.history({verbose:true});
     if(!hist.length) throw Error('Nenhum lance no PGN.');
-    history=hist;idx=0;results=[];
+    history=hist;idx=0;results=[];exitPractice();
     $('loadstatus').textContent=`${hist.length} meios-lances carregados.`;
     $('analyze').disabled=false;
     $('moves').innerHTML='';
@@ -452,7 +517,7 @@ function classify(loss){if(loss<=12)return 'Melhor lance';if(loss<=30)return 'Ex
 $('stop').onclick=()=>{stopFlag=true;if(worker)worker.postMessage('stop')};
 $('analyze').onclick=async()=>{
   if(!history.length||busy)return;
-  busy=true;stopFlag=false;results=[];
+  busy=true;stopFlag=false;results=[];exitPractice();
   $('analyze').disabled=true;$('stop').disabled=false;
   try{
     await getWorker();
@@ -487,6 +552,6 @@ $('analyze').onclick=async()=>{
   finally{busy=false;$('analyze').disabled=false;$('stop').disabled=true}
 };
 
-renderBoard('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+renderBoard('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', false);
 setEval(null);
 </script></body></html>
